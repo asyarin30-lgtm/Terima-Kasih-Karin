@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Untukmu</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: "Poppins", sans-serif;
+      background: linear-gradient(135deg, #fbc2eb, #a6c1ee);
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+    }
+
+    .container {
+      background: rgba(255, 255, 255, 0.9);
+      padding: 50px 40px;
+      border-radius: 30px;
+      text-align: center;
+      box-shadow: 0 10px 35px rgba(0, 0, 0, 0.1);
+      width: 90%;
+      max-width: 600px;
+      opacity: 0;
+      transform: scale(0.9);
+      animation: fadeIn 1s ease forwards;
+      position: relative;
+    }
+
+    h1 {
+      color: #6c5ce7;
+      font-size: 28px;
+      margin-bottom: 15px;
+    }
+
+    p {
+      color: #636e72;
+      font-size: 18px;
+      line-height: 1.7;
+      margin-bottom: 25px;
+    }
+
+    button {
+      background-color: #ff9ff3;
+      color: white;
+      border: none;
+      padding: 12px 30px;
+      border-radius: 25px;
+      cursor: pointer;
+      font-size: 16px;
+      transition: 0.3s ease;
+    }
+
+    button:hover {
+      background-color: #f368e0;
+      transform: scale(1.07);
+    }
+
+    @keyframes fadeIn {
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    @keyframes fadeOut {
+      to {
+        opacity: 0;
+        transform: scale(0.95);
+      }
+    }
+
+    .fade {
+      animation: fadeOut 0.7s forwards;
+    }
+
+    .sparkle {
+      position: absolute;
+      background: rgba(255,255,255,0.8);
+      border-radius: 50%;
+      pointer-events: none;
+      animation: sparkleAnim 2s linear infinite;
+    }
+
+    @keyframes sparkleAnim {
+      0% { transform: translateY(0) scale(1); opacity: 1; }
+      100% { transform: translateY(-100px) scale(0.5); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Musik lembut otomatis -->
+  <audio id="bgmusic" autoplay loop>
+    <source src="https://cdn.pixabay.com/download/audio/2023/01/13/audio_4b5e58e043.mp3?filename=sweet-piano-13858.mp3" type="audio/mpeg">
+  </audio>
+
+  <div class="container" id="slide">
+    <h1>Terima kasih...</h1>
+    <p>Untuk segala hal kecil yang mungkin terlihat biasa, tapi selalu kamu lakukan dengan tulus. Itu tidak pernah terasa kecil bagiku.</p>
+    <button onclick="nextSlide()">Lanjut</button>
+  </div>
+
+  <script>
+    const slides = [
+      {
+        title: "Kamu tahu?",
+        text: "Ada sesuatu dalam caramu hadir yang membuat semuanya terasa lebih tenang. Mungkin bukan tentang apa yang kamu katakan, tapi tentang kamu yang tetap di sana."
+      },
+      {
+        title: "Satu hal...",
+        text: "Aku tidak selalu pandai menunjukkan rasa terima kasih. Tapi jika kamu perhatikan, setiap hal kecil yang kulakukan... ada bagian kecil darimu di dalamnya."
+      },
+      {
+        title: "Mungkin kamu tak sadar...",
+        text: "Tapi keberadaanmu membuat aku ingin jadi seseorang yang lebih baik, tanpa diminta, tanpa alasan. Hanya karena kamu ada."
+      },
+      {
+        title: "Dan terakhir...",
+        text: "Kalau suatu saat kamu merasa sendiri, ingatlah... ada seseorang yang diam-diam selalu mendoakan agar kamu tetap tersenyum seindah hari ini."
+      }
+    ];
+
+    let currentSlide = 0;
+
+    function nextSlide() {
+      const container = document.getElementById("slide");
+      container.classList.add("fade");
+
+      setTimeout(() => {
+        currentSlide++;
+
+        if (currentSlide < slides.length) {
+          container.innerHTML = `
+            <h1>${slides[currentSlide].title}</h1>
+            <p>${slides[currentSlide].text}</p>
+            <button onclick="nextSlide()">Lanjut</button>
+          `;
+        } else {
+          container.innerHTML = `
+            <h1>Terima kasih sudah membaca 🌸</h1>
+            <p>Hanya ingin kamu tahu... dunia terasa lebih hangat sejak aku mengenalmu.<br><br>Dan mungkin tanpa kamu sadari, kamu sudah jadi alasan kenapa aku terus berusaha.</p>
+            <button onclick="restart()">Ulangi</button>
+          `;
+        }
+
+        container.classList.remove("fade");
+        createSparkles();
+      }, 700);
+    }
+
+    function restart() {
+      currentSlide = 0;
+      const container = document.getElementById("slide");
+      container.innerHTML = `
+        <h1>${slides[0].title}</h1>
+        <p>${slides[0].text}</p>
+        <button onclick="nextSlide()">Lanjut</button>
+      `;
+    }
+
+    function createSparkles() {
+      for (let i = 0; i < 12; i++) {
+        const sparkle = document.createElement("div");
+        sparkle.classList.add("sparkle");
+        sparkle.style.width = Math.random() * 6 + "px";
+        sparkle.style.height = sparkle.style.width;
+        sparkle.style.left = Math.random() * 100 + "%";
+        sparkle.style.bottom = "0px";
+        sparkle.style.animationDuration = (Math.random() * 2 + 1) + "s";
+        document.body.appendChild(sparkle);
+        setTimeout(() => sparkle.remove(), 2000);
+      }
+    }
+
+    createSparkles();
+    setInterval(createSparkles, 3000);
+  </script>
+</body>
+</html>
